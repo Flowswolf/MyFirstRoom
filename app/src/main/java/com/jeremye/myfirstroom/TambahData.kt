@@ -8,7 +8,6 @@ import androidx.core.view.WindowInsetsCompat
 import com.jeremye.myfirstroom.database.Note
 import com.jeremye.myfirstroom.database.NoteRoomDatabase
 import com.jeremye.myfirstroom.databinding.ActivityTambahDataBinding
-import com.jeremye.myfirstroom.helper.DataHelper.getCurrentDate
 import com.jeremye.myfirstroom.helper.DateHelper.getCurrentDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
