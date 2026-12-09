@@ -1,0 +1,22 @@
+package com.jeremye.myfirstroom.database
+
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+
+@Dao
+interface NoteDAO {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun insert(not: Note)
+
+    @Query("UPDATE note SET judul =:isi_judul, deskripsi=:isi_deskripsi, WHERE id=:isi_id")
+    fun update(isi_judul: String, isi: String, tanggal: String, id: Int)
+
+    @Delete
+    fun delete(note: Note)
+
+    @Query("SELECT * from note ORDER BY id asc")
+    fun selectAll(): MutableList<Note>
+}
