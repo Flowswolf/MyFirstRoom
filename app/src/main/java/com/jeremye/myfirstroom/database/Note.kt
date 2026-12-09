@@ -14,7 +14,7 @@ data class Note(
     var judul: String? = null,
 
     @ColumnInfo(name = "deskripsi")
-    var isi: String? = null,
+    var deskripsi: String? = null,
 
     @ColumnInfo(name = "tanggal")
     var tanggal: String? = null

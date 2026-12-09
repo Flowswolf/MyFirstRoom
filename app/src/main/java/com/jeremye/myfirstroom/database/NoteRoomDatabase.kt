@@ -5,25 +5,28 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [Note::class], version = 1,)
-abstract class NoteDatabase : RoomDatabase() {
+@Database(entities = [Note::class], version = 1)
+abstract class NoteRoomDatabase : RoomDatabase() {
+
     abstract fun noteDao(): NoteDAO
 
     companion object {
         @Volatile
-        private var INSTANCE: NoteDatabase? = null
+        private var INSTANCE: NoteRoomDatabase? = null
 
         @JvmStatic
-        fun getDatabase(context: Context): NoteDatabase {
+        fun getDatabase(context: Context): NoteRoomDatabase {
             if (INSTANCE == null) {
-                INSTANCE = Room.databaseBuilder(
-                    context.applicationContext,
-                    klass = NoteDatabase::class.java,
-                    name = "note_db"
-                ).allowMainThreadQueries()
-                    .build()
+                synchronized(NoteRoomDatabase::class.java) {
+                    INSTANCE = Room.databaseBuilder(
+                        context.applicationContext,
+                        NoteRoomDatabase::class.java,
+                        "note_db"
+                    ).allowMainThreadQueries()
+                        .build()
+                }
             }
-            return INSTANCE as NoteDatabase
+            return INSTANCE as NoteRoomDatabase
         }
     }
 }
