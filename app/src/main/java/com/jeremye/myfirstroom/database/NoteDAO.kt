@@ -11,8 +11,8 @@ interface NoteDAO {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun insert(not: Note)
 
-    @Query("UPDATE note SET judul =:isi_judul, deskripsi=:isi_deskripsi, WHERE id=:isi_id")
-    fun update(isi_judul: String, isi: String, tanggal: String, id: Int)
+    @Query("UPDATE note SET judul = :isi_judul, deskripsi = :isi_deskripsi WHERE id = :isi_id")
+    fun update(isi_judul: String, isi_deskripsi: String, isi_id: Int)
 
     @Delete
     fun delete(note: Note)
